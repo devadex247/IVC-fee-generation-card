@@ -1,0 +1,6 @@
+{
+  "name": "MSSN IVC Camp Postcard & Fee Generator",
+  "description": "Generate your personalized MSSN Islamic Vacation Course (IVC) camp pass postcard and automatically calculate your camp registration fee.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
