@@ -1017,6 +1017,12 @@ export function renderFundraisingCardToCanvas(
   const feePanelW = contentW;
   const feePanelDark = template !== 'minimal_campaign';
 
+  const transferItems = [
+    draft.accountNumber.trim(),
+    draft.bankName.trim(),
+    draft.accountName.trim(),
+  ].filter(Boolean);
+  const hasTransferDetails = transferItems.length > 0;
   const paymentLine = draft.paymentInstructions.trim();
   const hasContactLine = Boolean(
     draft.whatsappNumber.trim() || paymentLine || draft.contactMethod
@@ -1025,7 +1031,9 @@ export function renderFundraisingCardToCanvas(
   const feeInnerW = qrInFeePanel ? feePanelW - 48 - qrSize - 24 : feePanelW - 48;
   const feePanelH = Math.max(
     qrInFeePanel ? qrTotalH + 34 : 168,
-    (draft.showMilestones ? 226 : 164) + (hasContactLine ? 26 : 0)
+    (draft.showMilestones ? 216 : 158) +
+      (hasTransferDetails ? 32 : 0) +
+      (hasContactLine ? 24 : 0)
   );
 
   ctx.save();
@@ -1140,7 +1148,25 @@ export function renderFundraisingCardToCanvas(
       accent,
       feePanelDark
     );
-    innerCursorY += mH + 12;
+    innerCursorY += mH + 10;
+  }
+
+  // Dedicated Transfer Details Strip (Bank, Account Number, Account Name)
+  if (hasTransferDetails) {
+    const tBoxH = 26;
+    drawRoundedRectPath(ctx, fx, innerCursorY, feeInnerW, tBoxH, 7);
+    ctx.fillStyle = feePanelDark ? 'rgba(255,255,255,0.12)' : '#E2E8F0';
+    ctx.fill();
+
+    ctx.fillStyle = feePanelDark ? '#FFFFFF' : '#064E3B';
+    ctx.font = `700 12.5px ${fonts.mono}`;
+    ctx.fillText(
+      `TRANSFER TO: ${transferItems.join('  ·  ')}`,
+      fx + 10,
+      innerCursorY + 6,
+      feeInnerW - 20
+    );
+    innerCursorY += tBoxH + 6;
   }
 
   // Support Contact & Payment Instructions Line
@@ -1152,7 +1178,7 @@ export function renderFundraisingCardToCanvas(
       .filter(Boolean)
       .join(' · ');
     ctx.fillStyle = panelLabel;
-    ctx.font = `600 13px ${fonts.body}`;
+    ctx.font = `600 12.5px ${fonts.body}`;
     ctx.fillText(contactSummary, fx, innerCursorY, feeInnerW);
   }
 
@@ -1218,7 +1244,9 @@ export function renderFundraisingCardToCanvas(
 
       const steps = [
         `1. Contribute any amount toward the remaining ${formatNaira(metrics.outstanding)} camp fee.`,
-        draft.paymentInstructions.trim()
+        hasTransferDetails
+          ? `2. Transfer to: ${transferItems.join(' · ')}${draft.paymentInstructions.trim() ? ` (${draft.paymentInstructions.trim()})` : ''}`
+          : draft.paymentInstructions.trim()
           ? `2. Payment note: ${draft.paymentInstructions.trim()}`
           : `2. Use the portal link (${portalDisplay}) or scan the QR code.`,
         `3. Contact via ${draft.contactMethod}${draft.whatsappNumber.trim() ? ` (${draft.whatsappNumber.trim()})` : ''} to confirm support.`,

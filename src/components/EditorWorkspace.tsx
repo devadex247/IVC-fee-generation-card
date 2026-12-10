@@ -39,7 +39,7 @@ const EDITOR_TABS: { id: EditorTabId; label: string; icon: React.ComponentType<{
   { id: 'campaign', label: 'Campaign', icon: Flag },
   { id: 'fundraising', label: 'Fundraising', icon: Coins },
   { id: 'design', label: 'Design', icon: Palette },
-  { id: 'support', label: 'QR & Support', icon: QrCode },
+  { id: 'support', label: 'Transfer & QR', icon: QrCode },
 ];
 
 const CONTACT_METHODS: ContactMethod[] = [
@@ -643,6 +643,67 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
               </div>
             </div>
 
+            {/* Small Transfer Details (Optional, displayed on card) */}
+            <div className="rounded-xl bg-[#F8FAF2] border border-[#DCE3CE] p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <span className="block text-sm font-semibold text-[#232721]">
+                    Transfer Details <span className="font-normal text-slate-400">(optional)</span>
+                  </span>
+                  <span className="block text-xs text-slate-500">
+                    Add your account info so supporters can transfer directly from the card.
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label htmlFor="fund-bank-name" className="block text-xs font-semibold text-[#232721]">
+                    Bank / Wallet Name
+                  </label>
+                  <input
+                    id="fund-bank-name"
+                    type="text"
+                    maxLength={40}
+                    value={draft.bankName}
+                    onChange={(e) => onUpdateDraft({ bankName: e.target.value })}
+                    placeholder="e.g., GTBank / OPay / Kuda"
+                    className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B]"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="fund-acct-number" className="block text-xs font-semibold text-[#232721]">
+                    Account Number
+                  </label>
+                  <input
+                    id="fund-acct-number"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={20}
+                    value={draft.accountNumber}
+                    onChange={(e) => onUpdateDraft({ accountNumber: e.target.value })}
+                    placeholder="e.g., 0123456789"
+                    className="w-full px-3 py-2 font-mono text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B]"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="fund-acct-name" className="block text-xs font-semibold text-[#232721]">
+                  Account Name
+                </label>
+                <input
+                  id="fund-acct-name"
+                  type="text"
+                  maxLength={55}
+                  value={draft.accountName}
+                  onChange={(e) => onUpdateDraft({ accountName: e.target.value })}
+                  placeholder="e.g., Adekunle AbdulMuheez"
+                  className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B]"
+                />
+              </div>
+            </div>
+
             {/* Toggles & Milestones */}
             <div className="space-y-3 border-t border-slate-100 pt-4">
               <label className="flex items-start gap-3 cursor-pointer">
@@ -877,16 +938,93 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
           </div>
         )}
 
-        {/* 5. QR CODE & SUPPORT INFORMATION */}
+        {/* 5. TRANSFER DETAILS, QR CODE & SUPPORT INFORMATION */}
         {activeTab === 'support' && (
           <div className="space-y-5">
             <div>
               <h2 className="text-base font-bold font-display text-[#232721]">
-                QR Code &amp; Support Details
+                Transfer Details, QR &amp; Support
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Configure how supporters reach you and encode a scannable QR code pointing to your exact donation or camp URL.
+                Add your small transfer details, contact info, and a scannable QR code pointing to your support link.
               </p>
+            </div>
+
+            {/* Dedicated Small Transfer Details Box */}
+            <div className="rounded-xl bg-[#F0F7DC] border border-[#C4DC78] p-4 space-y-3">
+              <div>
+                <span className="block text-sm font-bold text-[#053B2C]">
+                  Bank / Transfer Details
+                </span>
+                <span className="block text-xs text-[#053B2C]/80">
+                  Shown clearly on the card and included in your WhatsApp message.
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label htmlFor="support-bank-name" className="block text-xs font-semibold text-[#232721]">
+                    Bank / Wallet Name
+                  </label>
+                  <input
+                    id="support-bank-name"
+                    type="text"
+                    maxLength={40}
+                    value={draft.bankName}
+                    onChange={(e) => onUpdateDraft({ bankName: e.target.value })}
+                    placeholder="e.g., GTBank / OPay / PalmPay"
+                    className="w-full px-3 py-2 text-xs bg-white border border-[#B8D166] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B]"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="support-acct-number" className="block text-xs font-semibold text-[#232721]">
+                    Account Number
+                  </label>
+                  <input
+                    id="support-acct-number"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={20}
+                    value={draft.accountNumber}
+                    onChange={(e) => onUpdateDraft({ accountNumber: e.target.value })}
+                    placeholder="e.g., 0123456789"
+                    className="w-full px-3 py-2 font-mono text-xs bg-white border border-[#B8D166] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B]"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="support-acct-name" className="block text-xs font-semibold text-[#232721]">
+                  Account Name
+                </label>
+                <input
+                  id="support-acct-name"
+                  type="text"
+                  maxLength={55}
+                  value={draft.accountName}
+                  onChange={(e) => onUpdateDraft({ accountName: e.target.value })}
+                  placeholder="e.g., Adekunle AbdulMuheez"
+                  className="w-full px-3 py-2 text-xs bg-white border border-[#B8D166] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B]"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label
+                  htmlFor="payment-instructions"
+                  className="block text-xs font-semibold text-[#232721]"
+                >
+                  Short Transfer / Payment Note <span className="font-normal text-slate-500">(optional)</span>
+                </label>
+                <input
+                  id="payment-instructions"
+                  type="text"
+                  maxLength={120}
+                  value={draft.paymentInstructions}
+                  onChange={(e) => onUpdateDraft({ paymentInstructions: e.target.value })}
+                  placeholder="e.g., Send receipt on WhatsApp after transfer"
+                  className="w-full px-3 py-2 text-xs bg-white border border-[#B8D166] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B]"
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -958,24 +1096,6 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                   Enter a valid URL (e.g., https://camp.mssnlagos.net) to render the QR code.
                 </p>
               )}
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor="payment-instructions"
-                className="block text-sm font-semibold text-[#232721]"
-              >
-                Payment Instructions <span className="font-normal text-slate-400">(optional)</span>
-              </label>
-              <input
-                id="payment-instructions"
-                type="text"
-                maxLength={120}
-                value={draft.paymentInstructions}
-                onChange={(e) => onUpdateDraft({ paymentInstructions: e.target.value })}
-                placeholder="e.g., Bank name & account or send receipt on WhatsApp"
-                className="w-full px-3.5 py-2.5 text-sm text-[#232721] bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 focus:border-[#064E3B]"
-              />
             </div>
 
             {/* QR Customization Box */}

@@ -255,6 +255,9 @@ export function createDefaultDraft(): FundraisingDraft {
 
     contactMethod: 'Bank Transfer & WhatsApp',
     whatsappNumber: '+234 800 000 0000',
+    bankName: '',
+    accountNumber: '',
+    accountName: '',
     donationUrl: IVC_CONFIG.registrationUrl,
     paymentInstructions: 'Send support receipt via WhatsApp after transfer.',
 
@@ -363,8 +366,18 @@ export function buildWhatsappShareMessage(
     lines.push('', draft.personalMessage.trim());
   }
 
+  const transferParts = [
+    draft.bankName.trim() ? `Bank: ${draft.bankName.trim()}` : '',
+    draft.accountNumber.trim() ? `Account No: ${draft.accountNumber.trim()}` : '',
+    draft.accountName.trim() ? `Account Name: ${draft.accountName.trim()}` : '',
+  ].filter(Boolean);
+
+  if (transferParts.length > 0) {
+    lines.push('', 'Transfer Details:', ...transferParts);
+  }
+
   if (instructions) {
-    lines.push('', `Support Details: ${instructions}`);
+    lines.push('', `Support Note: ${instructions}`);
   }
 
   if (destination) {

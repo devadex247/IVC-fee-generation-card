@@ -94,6 +94,9 @@ export interface FundraisingDraft {
   // Support Information
   contactMethod: ContactMethod;
   whatsappNumber: string;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
   donationUrl: string;
   paymentInstructions: string;
 

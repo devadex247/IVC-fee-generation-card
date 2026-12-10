@@ -321,6 +321,9 @@ export default function App() {
       tagline: '',
       amountRaised: 0,
       whatsappNumber: '',
+      bankName: '',
+      accountNumber: '',
+      accountName: '',
       paymentInstructions: '',
       lastUpdatedAt: Date.now(),
     });
